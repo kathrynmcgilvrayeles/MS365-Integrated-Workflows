@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Microsoft 365 Copilot for RTO Administration</title>
+    <!-- Load Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'brand-navy': '#1f2a52',
+                        'brand-cyan': '#00bec7',
+                        'brand-aqua': '#d2f0f0',
+                        'brand-muted': '#abb5bf',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-brand-aqua/35 font-sans antialiased text-brand-navy min-h-screen p-4 sm:p-6 md:p-8">
+
+    <!-- Main Container -->
+    <main class="max-w-4xl mx-auto bg-white p-6 sm:p-8 md:p-10 rounded-2xl shadow-lg border-4 border-brand-cyan">
+
+        <!-- Header -->
+        <header class="text-center mb-6 pb-4 border-b border-brand-muted/50">
+            <p class="text-xs sm:text-sm font-bold uppercase tracking-wider text-brand-cyan mb-1">
+                RTO Administration &amp; Student Services
+            </p>
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-brand-navy tracking-tight">
+                Integrated Generative AI: Microsoft 365 Copilot
+            </h1>
+        </header>
+
+        <!-- Contextualised Intro Blurb -->
+        <section aria-label="Introduction" class="bg-brand-aqua border-l-4 border-brand-cyan p-4 sm:p-5 rounded-xl mb-8 text-brand-navy leading-relaxed text-sm sm:text-base shadow-sm">
+            Generative AI is built directly into the Microsoft 365 apps your RTO Administration team already uses every day. Whether you need Copilot in <strong>Outlook</strong> to draft clear enrolment follow-ups, Copilot in <strong>Excel</strong> to spot missing AVETMISS fields before reporting cut-off, or Copilot in <strong>Teams</strong> to capture action items from validation and intake meetings, these integrated tools act as a practical front-office assistant. Select each app below to explore everyday RTO Admin use cases and ready-to-try prompts.
+        </section>
+
+        <!-- Microsoft 365 Copilot Suite Heading -->
+        <div class="flex items-center justify-between border-b-2 border-brand-muted/50 pb-2 mb-4">
+            <h2 class="text-lg sm:text-xl font-bold text-brand-navy">
+                Microsoft 365 Apps (Copilot)
+            </h2>
+            <span class="text-xs font-medium text-brand-navy/70 hidden sm:inline">
+                Click an app to explore RTO Admin workflows
+            </span>
+        </div>
+
+        <!-- App Navigation Tabs -->
+        <ul id="app-tabs" role="tablist" aria-label="Microsoft 365 Copilot Applications" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 mb-6 list-none p-0">
+            <!-- Outlook Tab -->
+            <li>
+                <button type="button" role="tab" aria-selected="true" aria-controls="panel-outlook" data-tab="panel-outlook"
+                    class="tab-btn w-full h-14 rounded-xl px-3 py-2 font-bold text-sm sm:text-base border-2 bg-brand-cyan text-brand-navy border-brand-navy shadow-md transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-brand-cyan">
+                    Outlook
+                </button>
+            </li>
+
+            <!-- Word Tab -->
+            <li>
+                <button type="button" role="tab" aria-selected="false" aria-controls="panel-word" data-tab="panel-word"
+                    class="tab-btn w-full h-14 rounded-xl px-3 py-2 font-bold text-sm sm:text-base border-2 bg-brand-navy text-white border-brand-navy shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-aqua hover:text-brand-navy hover:border-brand-cyan focus:outline-none focus:ring-2 focus:ring-brand-cyan">
+                    Word
+                </button>
+            </li>
+
+            <!-- PowerPoint Tab -->
+            <li>
+                <button type="button" role="tab" aria-selected="false" aria-controls="panel-powerpoint" data-tab="panel-powerpoint"
+                    class="tab-btn w-full h-14 rounded-xl px-2 py-2 font-bold text-sm border-2 bg-brand-navy text-white border-brand-navy shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-aqua hover:text-brand-navy hover:border-brand-cyan focus:outline-none focus:ring-2 focus:ring-brand-cyan">
+                    PowerPoint
+                </button>
+            </li>
+
+            <!-- Teams Tab -->
+            <li>
+                <button type="button" role="tab" aria-selected="false" aria-controls="panel-teams" data-tab="panel-teams"
+                    class="tab-btn w-full h-14 rounded-xl px-3 py-2 font-bold text-sm sm:text-base border-2 bg-brand-navy text-white border-brand-navy shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-aqua hover:text-brand-navy hover:border-brand-cyan focus:outline-none focus:ring-2 focus:ring-brand-cyan">
+                    Teams
+                </button>
+            </li>
+
+            <!-- Excel Tab -->
+            <li>
+                <button type="button" role="tab" aria-selected="false" aria-controls="panel-excel" data-tab="panel-excel"
+                    class="tab-btn w-full h-14 rounded-xl px-3 py-2 font-bold text-sm sm:text-base border-2 bg-brand-navy text-white border-brand-navy shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-aqua hover:text-brand-navy hover:border-brand-cyan focus:outline-none focus:ring-2 focus:ring-brand-cyan">
+                    Excel
+                </button>
+            </li>
+
+            <!-- OneNote / Loop Tab -->
+            <li>
+                <button type="button" role="tab" aria-selected="false" aria-controls="panel-onenote" data-tab="panel-onenote"
+                    class="tab-btn w-full h-14 rounded-xl px-3 py-2 font-bold text-sm sm:text-base border-2 bg-brand-navy text-white border-brand-navy shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-aqua hover:text-brand-navy hover:border-brand-cyan focus:outline-none focus:ring-2 focus:ring-brand-cyan">
+                    OneNote
+                </button>
+            </li>
+        </ul>
+
+        <!-- Content Display Window -->
+        <section id="tab-content-container" class="bg-white border-2 border-brand-muted rounded-2xl p-5 sm:p-7 shadow-inner min-h-[380px]">
+
+            <!-- 1. Copilot in Outlook -->
+            <div id="panel-outlook" role="tabpanel" class="tab-panel space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-brand-cyan pb-3">
+                    <h3 class="text-xl sm:text-2xl font-bold text-brand-navy">Copilot in Outlook</h3>
+                    <span class="px-3 py-1 text-xs font-bold rounded-full bg-brand-aqua text-brand-navy border border-brand-cyan">Enquiries &amp; Enrolments</span>
+                </div>
+                <p class="text-brand-navy leading-relaxed">
+                    Copilot sits directly inside your individual or shared RTO inbox, helping Admin staff stay on top of student, employer, trainer, and funding enquiries without switching screens.
+                </p>
+                <div class="space-y-3 text-brand-navy/90 leading-relaxed">
+                    <p><strong class="text-brand-navy">Summarise Long Email Threads</strong> &ndash; Quickly catch up on multi-person threads involving learners, host employers, Australian Apprenticeship Support Network (AASN) providers, or trainers (such as Training Plan sign-offs or deferral requests). Copilot pulls out key dates, decisions, and pending admin actions.</p>
+                    <p><strong class="text-brand-navy">Draft Enrolment &amp; Certificate Emails</strong> &ndash; Enter a brief instruction and Copilot drafts polite, accurate messages—such as chasing missing enrolment declarations, reminding a learner to complete their LLN check, or advising how to collect a Statement of Attainment—with adjustable tone and length.</p>
+                    <p><strong class="text-brand-navy">Coaching by Copilot</strong> &ndash; Before sending sensitive messages like overdue fee reminders, USI verification follow-ups, or incomplete Credit Transfer evidence notices, ask Copilot to check your draft for clarity, warmth, and professionalism.</p>
+                    <p><strong class="text-brand-navy">Find Information Fast</strong> &ndash; Search across emails, Teams chats, and SharePoint folders using everyday language—for example, locating a venue confirmation or an employer's signed workplace checklist before an intake starts.</p>
+                </div>
+                <!-- Practical RTO Admin Prompt Box -->
+                <div class="bg-brand-aqua/60 border-2 border-brand-cyan rounded-xl p-4 mt-4">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-brand-navy">Try asking Copilot in Outlook</span>
+                        <button type="button" class="copy-prompt-btn text-xs font-bold px-3 py-1.5 rounded-lg bg-brand-cyan text-brand-navy hover:bg-brand-navy hover:text-white transition-colors shadow-sm">Copy prompt</button>
+                    </div>
+                    <p class="prompt-text text-sm text-brand-navy italic">"Draft a friendly, clear email in Australian English reminding a new student that we still need their verified USI and signed Enrolment Declaration by Friday before we can issue their Confirmation of Enrolment. Offer front-office phone support if they get stuck."</p>
+                </div>
+            </div>
+
+            <!-- 2. Copilot in Word -->
+            <div id="panel-word" role="tabpanel" class="tab-panel hidden space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-brand-cyan pb-3">
+                    <h3 class="text-xl sm:text-2xl font-bold text-brand-navy">Copilot in Word</h3>
+                    <span class="px-3 py-1 text-xs font-bold rounded-full bg-brand-aqua text-brand-navy border border-brand-cyan">SOPs, Letters &amp; Policies</span>
+                </div>
+                <p class="text-brand-navy leading-relaxed">
+                    Copilot works directly on the Word page and in the side panel, helping RTO Admin staff create, update, and standardise templates, letters, handbooks, and Standard Operating Procedures (SOPs).
+                </p>
+                <div class="space-y-3 text-brand-navy/90 leading-relaxed">
+                    <p><strong class="text-brand-navy">Draft Admin SOPs &amp; Templates</strong> &ndash; Generate structured first drafts for front-desk procedures (e.g., <em>Issuing Replacement Testamurs and Statements of Attainment</em>), employer welcome letters, or student induction checklists by referencing existing RTO files.</p>
+                    <p><strong class="text-brand-navy">Rewrite in Plain English</strong> &ndash; Highlight dense regulatory or policy clauses in your Student Handbook and ask Copilot to <em>"Rewrite this in plain, supportive Australian English so prospective learners clearly understand our withdrawal and refund timelines."</em></p>
+                    <p><strong class="text-brand-navy">Chat with Long Policies &amp; Contracts</strong> &ndash; Open your RTO Policies &amp; Procedures manual or state funding guidelines and ask questions like, <em>"What supporting documents must Admin sight for a Credit Transfer application?"</em> to answer counter enquiries immediately.</p>
+                    <p><strong class="text-brand-navy">Summarise Audit &amp; Validation Reports</strong> &ndash; Condense lengthy internal audit reports, student survey reports, or regulatory updates into clear bullet-point summaries and admin action lists.</p>
+                </div>
+                <!-- Practical RTO Admin Prompt Box -->
+                <div class="bg-brand-aqua/60 border-2 border-brand-cyan rounded-xl p-4 mt-4">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-brand-navy">Try asking Copilot in Word</span>
+                        <button type="button" class="copy-prompt-btn text-xs font-bold px-3 py-1.5 rounded-lg bg-brand-cyan text-brand-navy hover:bg-brand-navy hover:text-white transition-colors shadow-sm">Copy prompt</button>
+                    </div>
+                    <p class="prompt-text text-sm text-brand-navy italic">"Turn these rough notes into a clear, numbered Standard Operating Procedure for RTO Admin staff on verifying student ID, recording Credit Transfers in the Student Management System, and filing evidence in SharePoint."</p>
+                </div>
+            </div>
+
+            <!-- 3. Copilot in PowerPoint -->
+            <div id="panel-powerpoint" role="tabpanel" class="tab-panel hidden space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-brand-cyan pb-3">
+                    <h3 class="text-xl sm:text-2xl font-bold text-brand-navy">Copilot in PowerPoint</h3>
+                    <span class="px-3 py-1 text-xs font-bold rounded-full bg-brand-aqua text-brand-navy border border-brand-cyan">Orientations &amp; Briefings</span>
+                </div>
+                <p class="text-brand-navy leading-relaxed">
+                    Copilot in PowerPoint helps RTO Admin teams rapidly turn written handbooks and checklists into clean presentations for student orientations, employer info nights, and staff admin briefings.
+                </p>
+                <div class="space-y-3 text-brand-navy/90 leading-relaxed">
+                    <p><strong class="text-brand-navy">Create Orientation Decks from Word</strong> &ndash; Ask Copilot to convert your <em>Student Handbook</em> or <em>Pre-Enrolment Information Guide</em> Word document into a structured Day 1 Student Induction slide deck complete with speaker notes.</p>
+                    <p><strong class="text-brand-navy">Organise &amp; Restructure Slides</strong> &ndash; Automatically group an existing orientation deck into clear sections—such as <em>Campus WHS, USI &amp; Attendance Rules, Learner Support, and Portal Login</em>—so every intake receives a consistent message.</p>
+                    <p><strong class="text-brand-navy">Build Visual Admin Walkthroughs</strong> &ndash; Create step-by-step slides showing trainers and assessors how to submit completed attendance rolls, upload marked assessment cover sheets, or log PD evidence on time.</p>
+                    <p><strong class="text-brand-navy">Summarise External Briefing Decks</strong> &ndash; Pull out key deadlines and administrative changes from lengthy slide decks shared by ASQA, state training authorities, or VET network briefings.</p>
+                </div>
+                <!-- Practical RTO Admin Prompt Box -->
+                <div class="bg-brand-aqua/60 border-2 border-brand-cyan rounded-xl p-4 mt-4">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-brand-navy">Try asking Copilot in PowerPoint</span>
+                        <button type="button" class="copy-prompt-btn text-xs font-bold px-3 py-1.5 rounded-lg bg-brand-cyan text-brand-navy hover:bg-brand-navy hover:text-white transition-colors shadow-sm">Copy prompt</button>
+                    </div>
+                    <p class="prompt-text text-sm text-brand-navy italic">"Create an 8-slide Student Orientation presentation from @[Student Induction Checklist.docx] covering campus safety, attendance expectations, USI &amp; enrolment checks, and how to contact Student Services, including speaker notes."</p>
+                </div>
+            </div>
+
+            <!-- 4. Copilot in Teams -->
+            <div id="panel-teams" role="tabpanel" class="tab-panel hidden space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-brand-cyan pb-3">
+                    <h3 class="text-xl sm:text-2xl font-bold text-brand-navy">Copilot in Teams</h3>
+                    <span class="px-3 py-1 text-xs font-bold rounded-full bg-brand-aqua text-brand-navy border border-brand-cyan">Meetings &amp; Coordination</span>
+                </div>
+                <p class="text-brand-navy leading-relaxed">
+                    Copilot in Teams streamlines RTO administration meetings, compliance catch-ups, intake handovers, and day-to-day coordination between Admin staff, Trainers, and Compliance Managers.
+                </p>
+                <div class="space-y-3 text-brand-navy/90 leading-relaxed">
+                    <p><strong class="text-brand-navy">Automated Meeting Minutes &amp; Action Items</strong> &ndash; During intake planning, validation scheduling, or compliance meetings, Copilot records structured summaries, decisions made, and who is responsible for each follow-up. If you step away to cover reception, ask <em>"What did I miss?"</em></p>
+                    <p><strong class="text-brand-navy">Check Unresolved Questions Live</strong> &ndash; Before wrapping up a team huddle, privately ask Copilot <em>"Which intake or room-booking questions haven't been resolved yet?"</em> so nothing is overlooked before learners arrive on campus.</p>
+                    <p><strong class="text-brand-navy">Cross-App Catch-Up in Teams Chat</strong> &ndash; Use Microsoft 365 Copilot Chat inside Teams to pull together context across emails, chats, and files—for example, checking the latest updates on an upcoming qualification intake or trainer room change.</p>
+                    <p><strong class="text-brand-navy">Draft Clear Staff Announcements</strong> &ndash; Quickly write polite, structured reminders in your Trainers &amp; Assessors channel for AVETMISS reporting cut-offs, resulting deadlines, or end-of-term archive procedures.</p>
+                </div>
+                <!-- Practical RTO Admin Prompt Box -->
+                <div class="bg-brand-aqua/60 border-2 border-brand-cyan rounded-xl p-4 mt-4">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-brand-navy">Try asking Copilot in Teams</span>
+                        <button type="button" class="copy-prompt-btn text-xs font-bold px-3 py-1.5 rounded-lg bg-brand-cyan text-brand-navy hover:bg-brand-navy hover:text-white transition-colors shadow-sm">Copy prompt</button>
+                    </div>
+                    <p class="prompt-text text-sm text-brand-navy italic">"Summarise today's Admin &amp; Compliance meeting into a table with three columns: Topic Discussed, Decision Made, and Action Owner &amp; Due Date so I can paste it into our Continuous Improvement meeting log."</p>
+                </div>
+            </div>
+
+            <!-- 5. Copilot in Excel -->
+            <div id="panel-excel" role="tabpanel" class="tab-panel hidden space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-brand-cyan pb-3">
+                    <h3 class="text-xl sm:text-2xl font-bold text-brand-navy">Copilot in Excel</h3>
+                    <span class="px-3 py-1 text-xs font-bold rounded-full bg-brand-aqua text-brand-navy border border-brand-cyan">Tracking &amp; AVETMISS Prep</span>
+                </div>
+                <p class="text-brand-navy leading-relaxed">
+                    Copilot in Excel helps RTO Admin officers clean spreadsheets, monitor compliance registers, and summarise enrolment data without needing to memorise complex formulas <em>(Note: Format your data as an Excel Table first)</em>.
+                </p>
+                <div class="space-y-3 text-brand-navy/90 leading-relaxed">
+                    <p><strong class="text-brand-navy">Clean Data Before SMS / AVETMISS Imports</strong> &ndash; Ask Copilot to standardise date formats, trim extra spaces, split full names into First and Last Name columns, or highlight blank mandatory AVETMISS fields before uploading or reporting.</p>
+                    <p><strong class="text-brand-navy">Generate Formula Columns in Everyday Words</strong> &ndash; Describe what you need calculated—such as <em>"Add a column calculating how many days remain until each trainer's First Aid, WWCC, or industry licence expires"</em>—and Copilot writes the formula for you.</p>
+                    <p><strong class="text-brand-navy">Highlight Overdue Items Automatically</strong> &ndash; Ask Copilot to apply conditional formatting to flag overdue fee instalments, unreturned employer Training Plans, or Statements of Attainment approaching the 30-day issuance deadline.</p>
+                    <p><strong class="text-brand-navy">Instant Enrolment &amp; Completion Charts</strong> &ndash; Ask natural language questions like <em>"Create a PivotTable showing active enrolments by qualification and funding stream"</em> to prepare monthly management snapshots in seconds.</p>
+                </div>
+                <!-- Practical RTO Admin Prompt Box -->
+                <div class="bg-brand-aqua/60 border-2 border-brand-cyan rounded-xl p-4 mt-4">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-brand-navy">Try asking Copilot in Excel</span>
+                        <button type="button" class="copy-prompt-btn text-xs font-bold px-3 py-1.5 rounded-lg bg-brand-cyan text-brand-navy hover:bg-brand-navy hover:text-white transition-colors shadow-sm">Copy prompt</button>
+                    </div>
+                    <p class="prompt-text text-sm text-brand-navy italic">"Add a status column that labels rows 'Urgent Follow-Up' if Competency Completed Date is more than 21 days ago and Certificate Issued is 'No', and apply conditional formatting to highlight those overdue rows."</p>
+                </div>
+            </div>
+
+            <!-- 6. Copilot in OneNote / Loop -->
+            <div id="panel-onenote" role="tabpanel" class="tab-panel hidden space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-brand-cyan pb-3">
+                    <h3 class="text-xl sm:text-2xl font-bold text-brand-navy">Copilot in OneNote &amp; Loop</h3>
+                    <span class="px-3 py-1 text-xs font-bold rounded-full bg-brand-aqua text-brand-navy border border-brand-cyan">Shared Admin Playbooks</span>
+                </div>
+                <p class="text-brand-navy leading-relaxed">
+                    Copilot in OneNote (and Microsoft Loop) helps RTO Admin teams organise shared front-desk playbooks, intake checklists, handover notes, and continuous improvement logs in one central place.
+                </p>
+                <div class="space-y-3 text-brand-navy/90 leading-relaxed">
+                    <p><strong class="text-brand-navy">Tidy Up Handover &amp; Training Notes</strong> &ndash; Select rough notes jotted down during a Student Management System update or compliance briefing and ask Copilot to organise them into a clean, easy-to-follow guide for casual or new admin staff.</p>
+                    <p><strong class="text-brand-navy">Create Intake &amp; Audit Checklists</strong> &ndash; Turn brainstorming notes for an upcoming Term intake or internal audit check into a structured checklist with clear tasks, owners, and target dates.</p>
+                    <p><strong class="text-brand-navy">Build Reception Phone &amp; Counter FAQs</strong> &ndash; Use your team's shared notebook pages to draft consistent, plain-English FAQ scripts covering common student questions on course fees, RPL evidence, USIs, parking, and timetable dates.</p>
+                    <p><strong class="text-brand-navy">Retrieve Procedures Across Notebooks</strong> &ndash; Ask Copilot questions like <em>"What are the steps in our notebook for logging feedback on the Continuous Improvement Register?"</em> instead of hunting through dozens of tabs.</p>
+                </div>
+                <!-- Practical RTO Admin Prompt Box -->
+                <div class="bg-brand-aqua/60 border-2 border-brand-cyan rounded-xl p-4 mt-4">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-brand-navy">Try asking Copilot in OneNote</span>
+                        <button type="button" class="copy-prompt-btn text-xs font-bold px-3 py-1.5 rounded-lg bg-brand-cyan text-brand-navy hover:bg-brand-navy hover:text-white transition-colors shadow-sm">Copy prompt</button>
+                    </div>
+                    <p class="prompt-text text-sm text-brand-navy italic">"Organise the notes on this page into a Pre-Intake Admin Checklist grouped into 2 Weeks Before, 1 Week Before, and Day 1 Reception Tasks."</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Privacy & Compliance Reminder Footer -->
+        <footer class="mt-6 pt-4 border-t border-brand-muted/60 text-xs sm:text-sm text-brand-navy/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+            <span><strong>RTO Privacy Tip:</strong> Always check Copilot outputs against your RTO policies before sending, and follow your organisation's rules for handling student PII (such as USIs, ID documents, and medical notes).</span>
+        </footer>
+
+    </main>
+
+    <script>
+        // Select all tab buttons and tab content panels
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const tabPanels = document.querySelectorAll('.tab-panel');
+
+        /**
+         * Activates a chosen Microsoft 365 Copilot tab and displays its RTO Admin content.
+         * @param {HTMLElement} selectedBtn - The clicked or keyboard-selected tab button.
+         */
+        function activateTab(selectedBtn) {
+            const targetId = selectedBtn.getAttribute('data-tab');
+            const targetPanel = document.getElementById(targetId);
+            if (!targetPanel) return;
+
+            // Update visual and ARIA states on all buttons using the brand colour palette
+            tabButtons.forEach(btn => {
+                const isSelected = btn === selectedBtn;
+                btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+                if (isSelected) {
+                    btn.classList.remove('bg-brand-navy', 'text-white', 'shadow-sm', 'hover:bg-brand-aqua', 'hover:text-brand-navy', 'hover:border-brand-cyan');
+                    btn.classList.add('bg-brand-cyan', 'text-brand-navy', 'shadow-md');
+                } else {
+                    btn.classList.remove('bg-brand-cyan', 'text-brand-navy', 'shadow-md');
+                    btn.classList.add('bg-brand-navy', 'text-white', 'shadow-sm', 'hover:bg-brand-aqua', 'hover:text-brand-navy', 'hover:border-brand-cyan');
+                }
+            });
+
+            // Show the matching content panel and hide others
+            tabPanels.forEach(panel => {
+                if (panel.id === targetId) {
+                    panel.classList.remove('hidden');
+                } else {
+                    panel.classList.add('hidden');
+                }
+            });
+        }
+
+        // Attach click and keyboard arrow navigation listeners to tabs
+        tabButtons.forEach((btn, index) => {
+            btn.addEventListener('click', () => activateTab(btn));
+
+            btn.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    const nextBtn = tabButtons[(index + 1) % tabButtons.length];
+                    nextBtn.focus();
+                    activateTab(nextBtn);
+                } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    const prevBtn = tabButtons[(index - 1 + tabButtons.length) % tabButtons.length];
+                    prevBtn.focus();
+                    activateTab(prevBtn);
+                }
+            });
+        });
+
+        /**
+         * Copies sample prompt text to clipboard using document.execCommand('copy') for iframe compatibility.
+         */
+        document.querySelectorAll('.copy-prompt-btn').forEach(copyBtn => {
+            copyBtn.addEventListener('click', () => {
+                const container = copyBtn.closest('div').parentElement;
+                const promptElement = container.querySelector('.prompt-text');
+                if (!promptElement) return;
+
+                // Strip surrounding quotation marks for clean pasting into Copilot
+                const rawText = promptElement.textContent.trim().replace(/^"|"$/g, '');
+
+                const textArea = document.createElement('textarea');
+                textArea.value = rawText;
+                textArea.style.position = 'fixed';
+                textArea.style.left = '-9999px';
+                document.body.appendChild(textArea);
+                textArea.focus();
+                textArea.select();
+
+                try {
+                    document.execCommand('copy');
+                    copyBtn.textContent = 'Copied!';
+                    setTimeout(() => {
+                        copyBtn.textContent = 'Copy prompt';
+                    }, 1500);
+                } catch (err) {
+                    copyBtn.textContent = 'Select & copy';
+                }
+
+                document.body.removeChild(textArea);
+            });
+        });
+    </script>
+</body>
+</html>
